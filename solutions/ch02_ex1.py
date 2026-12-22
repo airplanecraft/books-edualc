@@ -21,3 +21,15 @@ result = subprocess.run([sys.executable, "-m", "edualc.chat", "--replay"],
                         text=True, capture_output=True)
 assert result.returncode == 1 and result.stderr.strip() == "Recording mismatch. No request sent.", result
 print(result.stderr.strip())
+assert "Follow-up:" not in result.stdout
+
+# Keep the recorded first question so replay reaches the second prompt.
+from edualc.console import recording
+first = recording()[0]["request"]["messages"][-1]["content"]
+second = subprocess.run([sys.executable, "-m", "edualc.chat", "--replay"],
+                        cwd=Path(__file__).resolve().parents[1] / "ch02/end",
+                        input=first + "\n" + messages[-1]["content"] + "\n",
+                        text=True, capture_output=True)
+assert "Follow-up:" in second.stdout
+assert second.returncode == 1 and second.stderr.strip() == result.stderr.strip()
+print("Follow-up:", second.stderr.strip())

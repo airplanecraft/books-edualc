@@ -16,6 +16,8 @@ class ChatSolutions(unittest.TestCase):
                                 capture_output=True, text=True, check=True,
                                 input="B11 and B3?\nThose two as numbers?\n")
         self.assertIn("Recording mismatch. No request sent.", result.stdout)
+        self.assertEqual(result.stdout.count("Recording mismatch. No request sent."), 2)
+        self.assertIn("Follow-up:", result.stdout)
         self.assertIn("user B11 and B3?", result.stdout)
         self.assertIn("assistant Local example reply.\nuser Those two as numbers?", result.stdout)
 
