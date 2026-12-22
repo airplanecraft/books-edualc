@@ -1,17 +1,19 @@
 # Edualc · Building a Coding Agent from Scratch
 
-Volume I, pilot chapters 1–4 · Eric W · [Companion repository](https://github.com/airplanecraft/books-edualc/tree/taskflow)
+Volume I, chapters 1–5 · Eric W · [Companion repository](https://github.com/airplanecraft/books-edualc/tree/taskflow)
 
 Build a Python assistant that can ask to read a file, verify its request, return evidence and stop. Chapter 4 is read-only. TaskFlow search deliberately includes completed tasks. Explain the bug first.
 
 ## Start here
 
-Use Python 3.12 (verified on 3.12.12). All chapter examples use the standard library. Replace `python` with `python3.12` or `py -3.12` as needed. Each chapter has an independent `start` and `end` directory. Do not run the examples in a directory containing real customer data.
+Use Python 3.12 (verified on 3.12.12). The assistant uses the standard library. The packaging exercise includes offline build dependencies. Replace `python` with `python3.12` or `py -3.12` as needed. Each chapter has an independent `start` and `end` directory. Do not run the examples in a directory containing real customer data.
 
 1. [TaskFlow](ch01/) · reproduce the incorrect search results.
 2. [Chat](ch02/) · inspect a two-turn conversation.
 3. [Tools](ch03/) · validate and dispatch a read request.
 4. [Loop](ch04/) · complete the read and ask again.
+
+5. [Trace individual requests and step through a read](ch05/)
 
 Run each example in its own folder. For a quick offline test from the repository root:
 
@@ -48,6 +50,6 @@ The teaching budget applies to one process. The gateway estimates cost using pea
 
 ## Solutions and provenance
 
-Run solutions from the repository root, e.g. `python solutions/ch01_ex1.py`. Use chapter tags book-v1-taskflow-ch01 through book-v1-taskflow-ch04 for checkpoints. The idea of a small loop separated from its environment was inspired by [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent). The TaskFlow exercises and implementation were developed independently.
+Run solutions from the repository root, e.g. `python solutions/ch01_ex1.py`. Use chapter tags book-v1-taskflow-ch01 through book-v1-taskflow-ch05 for checkpoints. The idea of a small loop separated from its environment was inspired by [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent). The TaskFlow exercises and implementation were developed independently.
 
 [MIT License](LICENSE) for the example code. Book text and artwork are excluded. See [errata](ERRATA.md).
