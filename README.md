@@ -1,6 +1,6 @@
 # Edualc · Building a Coding Agent from Scratch
 
-Volume I, chapters 1–13 · Eric W · [Companion repository](https://github.com/airplanecraft/books-edualc/tree/taskflow)
+Volume I, chapters 1–14 · Eric W · [Companion repository](https://github.com/airplanecraft/books-edualc/tree/taskflow)
 
 Build a Python assistant that can ask to read a file, verify its request, return evidence and stop. Chapter 4 is read-only. TaskFlow search deliberately includes completed tasks. Explain the bug first.
 
@@ -22,6 +22,7 @@ Use Python 3.12 (verified on 3.12.12). The assistant uses the standard library. 
 11. [Inspect, pin and compact request context](ch11/)
 12. [Adapt two tool protocols with offline transports](ch12/)
 13. [Build and install the Edualc command](ch13/)
+14. [Deliver and verify the TaskFlow Today component](ch14/)
 
 Run each example in its own folder. For a quick offline test from the repository root:
 
@@ -58,7 +59,7 @@ The teaching budget applies to one process. The gateway estimates cost using pea
 
 ## Solutions and provenance
 
-Run solutions from the repository root, e.g. `python solutions/ch01_ex1.py`. Use chapter tags book-v1-taskflow-ch01 through book-v1-taskflow-ch13 for checkpoints. The idea of a small loop separated from its environment was inspired by [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent). The TaskFlow exercises and implementation were developed independently.
+Run solutions from the repository root, e.g. `python solutions/ch01_ex1.py`. Use chapter tags book-v1-taskflow-ch01 through book-v1-taskflow-ch14 for checkpoints. The idea of a small loop separated from its environment was inspired by [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent). The TaskFlow exercises and implementation were developed independently.
 
 [MIT License](LICENSE) for the example code. Book text and artwork are excluded. See [errata](ERRATA.md).
 
@@ -80,3 +81,9 @@ python lab.py export-install
 In PowerShell use `$wheel = "../../releases/edualc-1.0.0-py3-none-any.whl"` and `.\run-env\Scripts\python.exe -m pip install --no-index "$wheel"`. Enter the run environment interpreter path and the wheel path without quotes. Save both output paths. Only open installation records that you created yourself.
 
 To build your own wheel, use the separate build environment described in Chapter 13. The wheels in wheelhouse are unmodified third-party distributions with their own license files. The MIT license applies to the example code, not to those dependencies.
+
+## Your first assignment
+
+Use a fresh copy of [ch14/start](ch14/start/) and run `python lab.py check-start`. Supply your own installation record path and use the absolute Edualc executable it prints. The offline terminal deliberately proposes a faulty first version. Review the full source before approving it. Test approval is separate. Ask for a revision only after observing the failure. Compare with [the reference handoff](ch14/end/) after your own attempt.
+
+Offline script responses are predefined. The second provider is an offline protocol exercise only. Live suggestions require a configured DeepSeek gateway, a budget and approval. Never send private code.
