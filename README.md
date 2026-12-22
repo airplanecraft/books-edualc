@@ -1,6 +1,6 @@
 # Edualc · Building a Coding Agent from Scratch
 
-Volume I, checkpoint 3 · Eric W · [Companion repository](https://github.com/airplanecraft/books-edualc/tree/taskflow)
+Volume I, pilot chapters 1–4 · Eric W · [Companion repository](https://github.com/airplanecraft/books-edualc/tree/taskflow)
 
 Build a Python assistant that can ask to read a file, verify its request, return evidence and stop. Chapter 4 is read-only. TaskFlow search deliberately includes completed tasks. Explain the bug first.
 
@@ -11,8 +11,16 @@ Use Python 3.12 (verified on 3.12.12). All chapter examples use the standard lib
 1. [TaskFlow](ch01/) · reproduce the incorrect search results.
 2. [Chat](ch02/) · inspect a two-turn conversation.
 3. [Tools](ch03/) · validate and dispatch a read request.
+4. [Loop](ch04/) · complete the read and ask again.
 
-Run `python -m unittest discover -s tests` at the repository root.
+Run each example in its own folder. For a quick offline test from the repository root:
+
+```sh
+python -m unittest discover -s tests
+cd ch04/end
+python lab.py test
+python -m edualc ask "Read the marker in line"
+```
 
 For `python -m edualc.chat --replay` in ch02/end, submit these two lines, one at each prompt:
 
@@ -23,4 +31,23 @@ Which of those belongs in my open list?
 
 Replay uses a recorded response only for matching input. A script can inspect new local data but cannot demonstrate a new model decision. The recorded request dictionaries show the application input. The gateway also sets max_tokens to 512 and disables thinking. No credentials are included.
 
-Set OFFLINE=1 to avoid paid requests. Live requests require your own key and budget in .env. Never commit credentials.
+## Optional live calls
+
+In a completed folder for chapters 2–4, copy .env.example to .env and set your own DeepSeek key and a positive USD budget. Run `python lab.py check-config` to check local fields only. This release registers deepseek-flash. Requests cost money. Inspect each payload before typing yes. Chapter 4 also asks whether to return a tool result. Only send the bundled practice files. Never commit .env or the .edualc usage directory.
+
+```sh
+# ch02/end
+python -m edualc.chat --live
+# ch03/end
+python -m edualc probe --live "Read line to explain the search bug"
+# ch04/end
+python -m edualc ask --live "Read the marker in line"
+```
+
+The teaching budget applies to one process. The gateway estimates cost using peak, uncached rates checked on 2026-12-22, reserves USD 0.0105 per small request, and refuses to continue on missing usage. This is a local estimate, not a provider spending limit. Check [current rates](https://api-docs.deepseek.com/quick_start/pricing) before use. To disable live requests set OFFLINE=1.
+
+## Solutions and provenance
+
+Run solutions from the repository root, e.g. `python solutions/ch01_ex1.py`. Use chapter tags book-v1-taskflow-ch01 through book-v1-taskflow-ch04 for checkpoints. The idea of a small loop separated from its environment was inspired by [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent). The TaskFlow exercises and implementation were developed independently.
+
+[MIT License](LICENSE) for the example code. Book text and artwork are excluded. See [errata](ERRATA.md).
