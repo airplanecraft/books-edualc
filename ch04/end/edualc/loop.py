@@ -76,9 +76,9 @@ def scripted(messages, tools):
         answer = "Insufficient evidence."
         if len(matches) == 1 and matches[0]:
             answer = matches[0]
-    elif "return min(tickets)" in [line.strip() for line in lines]:
-        answer = ("min(tickets) compares ticket strings. "
-                  "A10 precedes A2.")
+    elif ('if query.lower() in task["title"].lower():' in receipt["content"]
+          and 'task["status"]' not in receipt["content"]):
+        answer = "Search checks titles but ignores task status."
     else:
         answer = "Insufficient evidence."
     return {"role": "assistant", "content": answer}

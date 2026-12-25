@@ -1,4 +1,4 @@
-"""Read the one file registered for the ticket exercise.
+"""Read the one file registered for the TaskFlow exercise.
 Book: Chapter 3, section 3.2
 Run: python lab.py test
 """
@@ -10,7 +10,7 @@ TOOLS = [{
     "type": "function",
     "function": {
         "name": "read_line",
-        "description": "Read the local ticket ordering function.",
+        "description": "Read the local TaskFlow search function.",
         "parameters": {
             "type": "object",
             "properties": {"key": {"type": "string", "enum": ["line"]}},
@@ -27,9 +27,9 @@ def read_line(key):
     if key != "line":
         return "Error: unknown file key."
     try:
-        return Path("desk/line.py").read_text(encoding="utf-8")
+        return Path("taskflow/search.py").read_text(encoding="utf-8")
     except FileNotFoundError:
-        return "Error: desk/line.py is missing."
+        return "Error: taskflow/search.py is missing."
 
 # endregion
 

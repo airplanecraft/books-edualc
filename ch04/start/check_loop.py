@@ -19,7 +19,7 @@ def check():
     with patch("pathlib.Path.read_text", side_effect=FileNotFoundError):
         assert run("marker", scripted, event=lambda x: None)[1:] == ("Insufficient evidence.", 0)
     with patch("pathlib.Path.read_text") as read:
-        assert run("?", lambda m,t: {"content":"A10"}) == ("unverified", "A10", 0)
+        assert run("?", lambda m,t: {"content":"T1"}) == ("unverified", "T1", 0)
         read.assert_not_called()
     def invalid(messages, tools):
         return {"tool_calls": [{"function": {}}]}

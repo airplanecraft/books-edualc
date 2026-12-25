@@ -15,16 +15,16 @@ def call(identifier, arguments, name="read_line"):
 
 def check_tools():
     from edualc.tools import dispatch
-    good = call("ticket-A", '{"key":"line"}')
-    other = call("ticket-B", '{"key":"line"}')
+    good = call("task-A", '{"key":"line"}')
+    other = call("task-B", '{"key":"line"}')
     results = dispatch([good, other])
-    assert [item["tool_call_id"] for item in results] == ["ticket-A", "ticket-B"]
-    assert all(item["content"] == Path("desk/line.py").read_text() for item in results)
+    assert [item["tool_call_id"] for item in results] == ["task-A", "task-B"]
+    assert all(item["content"] == Path("taskflow/search.py").read_text() for item in results)
     with patch("pathlib.Path.read_text") as read:
         for bad in [call("b", "{"), call("b", "{}"), call("b", '{"key":"rules"}'),
                     call("b", '{"key":"line","extra":1}'), call("b", "{}", "write")]:
             assert dispatch([bad])[0]["content"].startswith("Error:")
-        for bad_id in ["ticket-A", "", None]:
+        for bad_id in ["task-A", "", None]:
             try:
                 dispatch([good, call(bad_id, "{}")])
             except ValueError:
@@ -48,8 +48,8 @@ if __name__ == "__main__":
     elif command == ["check-start"]:
         from edualc.chat import build_messages
         assert build_messages("Ready?")[-1]["content"] == "Ready?"
-        assert Path("desk/line.py").is_file()
-        print("Ready: chat messages and desk/line.py.")
+        assert Path("taskflow/search.py").is_file()
+        print("Ready: chat messages and taskflow/search.py.")
     elif command == ["check-config"]:
         from edualc import gateway
         raise SystemExit(0 if gateway.check() else 1)

@@ -11,7 +11,7 @@ from .console import run
 def build_messages(question):
     return [
         {"role": "system",
-         "content": "Explain ticket ordering in plain English."},
+         "content": "Explain TaskFlow search in one short sentence."},
         {"role": "user", "content": question},
     ]
 # endregion

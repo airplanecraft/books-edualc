@@ -15,7 +15,7 @@ python lab.py test
 python -m edualc ask "Read the marker in line"
 ```
 
-Try changing the sole marker in desk/line.py. Compare the two original live exchanges in edualc/ask.json and edualc/ask-alternate.json. See [setup and practice](../README.md) for the offline and live paths.
+Try changing the sole marker in taskflow/search.py. Compare the two original live exchanges in edualc/ask.json and edualc/ask-alternate.json. See [setup and practice](../README.md) for the offline and live paths.
 
 - [end/edualc/loop.py](end/edualc/loop.py) — Listing 4.1, scripted
 - [end/edualc/loop.py](end/edualc/loop.py) — Listing 4.2, setup

@@ -14,12 +14,12 @@ class ChatSolutions(unittest.TestCase):
     def test_new_questions(self):
         result = subprocess.run([sys.executable, "solutions/ch02_ex1.py"], cwd=CODE,
                                 capture_output=True, text=True, check=True,
-                                input="B11 and B3?\nThose two as numbers?\n")
+                                input="T8 open and T4 done?\nWhich of those is open?\n")
         self.assertIn("Recording mismatch. No request sent.", result.stdout)
         self.assertEqual(result.stdout.count("Recording mismatch. No request sent."), 2)
         self.assertIn("Follow-up:", result.stdout)
-        self.assertIn("user B11 and B3?", result.stdout)
-        self.assertIn("assistant Local example reply.\nuser Those two as numbers?", result.stdout)
+        self.assertIn("user T8 open and T4 done?", result.stdout)
+        self.assertIn("assistant Local example reply.\nuser Which of those is open?", result.stdout)
 
     def test_distinct_errors(self):
         result = subprocess.run([sys.executable, "solutions/ch02_ex2.py"], cwd=CODE,

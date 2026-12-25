@@ -1,4 +1,4 @@
-"""Trace two requests offline, using your own pair of tickets.
+"""Trace two requests offline, using your own pair of tasks.
 Book: Chapter 2, section 2.1
 Run: python solutions/ch02_ex1.py
 """
@@ -9,9 +9,9 @@ import subprocess
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ch02" / "end"))
 from edualc.chat import build_messages
 
-messages = build_messages(input("First question with two ticket IDs: "))
+messages = build_messages(input("First question with two task IDs: "))
 messages.append({"role": "assistant", "content": "Local example reply."})
-messages.append({"role": "user", "content": input("Refer to the tickets without naming them: ")})
+messages.append({"role": "user", "content": input("Refer to the tasks without naming them: ")})
 for message in messages:
     print(message["role"], message["content"])
 

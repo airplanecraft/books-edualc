@@ -22,7 +22,7 @@
             "type": "function",
             "function": {
               "name": "read_line",
-              "description": "Read the local ticket ordering function.",
+              "description": "Read the local TaskFlow search function.",
               "parameters": {
                 "type": "object",
                 "properties": {
@@ -44,7 +44,7 @@
       },
       "response": {
         "object": "chat.completion",
-        "created": 1797932765,
+        "created": 1797937941,
         "model": "deepseek-flash",
         "choices": [
           {
@@ -55,7 +55,7 @@
               "tool_calls": [
                 {
                   "index": 0,
-                  "id": "call_00_FCzQh7ZGkgK3AoT826339249",
+                  "id": "call_00_H8ckFKF4ffiDsgxrZVpo3533",
                   "type": "function",
                   "function": {
                     "name": "read_line",
@@ -69,14 +69,14 @@
           }
         ],
         "usage": {
-          "prompt_tokens": 300,
+          "prompt_tokens": 301,
           "completion_tokens": 37,
-          "total_tokens": 337,
+          "total_tokens": 338,
           "prompt_tokens_details": {
             "cached_tokens": 128
           },
           "prompt_cache_hit_tokens": 128,
-          "prompt_cache_miss_tokens": 172
+          "prompt_cache_miss_tokens": 173
         }
       }
     },
@@ -98,7 +98,7 @@
             "tool_calls": [
               {
                 "index": 0,
-                "id": "call_00_FCzQh7ZGkgK3AoT826339249",
+                "id": "call_00_H8ckFKF4ffiDsgxrZVpo3533",
                 "type": "function",
                 "function": {
                   "name": "read_line",
@@ -109,8 +109,8 @@
           },
           {
             "role": "tool",
-            "tool_call_id": "call_00_FCzQh7ZGkgK3AoT826339249",
-            "content": "\"\"\"Select the next ticket.\nBook: Chapter 4, section 4.3\nRun: python lab.py test\n\"\"\"\ndef next_ticket(tickets):\n    return min(tickets)\n\n# marker: copper-pine-83\n"
+            "tool_call_id": "call_00_H8ckFKF4ffiDsgxrZVpo3533",
+            "content": "\"\"\"Return matching task IDs.\nBook: Chapter 4, section 4.1\nRun: python lab.py test\n\"\"\"\ndef search(tasks, query):\n    matches = []\n    for task in tasks:\n        if query.lower() in task[\"title\"].lower():\n            matches.append(task[\"id\"])\n    return matches\n\n# marker: copper-pine-83\n"
           }
         ],
         "stream": false,
@@ -122,7 +122,7 @@
             "type": "function",
             "function": {
               "name": "read_line",
-              "description": "Read the local ticket ordering function.",
+              "description": "Read the local TaskFlow search function.",
               "parameters": {
                 "type": "object",
                 "properties": {
@@ -144,35 +144,35 @@
       },
       "response": {
         "object": "chat.completion",
-        "created": 1797932767,
+        "created": 1797937945,
         "model": "deepseek-flash",
         "choices": [
           {
             "index": 0,
             "message": {
               "role": "assistant",
-              "content": "The marker in the file reads: **copper-pine-83**\n\nIt appears as a comment (`# marker: copper-pine-83`) on the last line, following the `next_ticket` function that returns `min(tickets)`."
+              "content": "The marker in the line is: **copper-pine-83**"
             },
             "logprobs": null,
             "finish_reason": "stop"
           }
         ],
         "usage": {
-          "prompt_tokens": 397,
-          "completion_tokens": 51,
-          "total_tokens": 448,
+          "prompt_tokens": 425,
+          "completion_tokens": 15,
+          "total_tokens": 440,
           "prompt_tokens_details": {
             "cached_tokens": 256
           },
           "prompt_cache_hit_tokens": 256,
-          "prompt_cache_miss_tokens": 141
+          "prompt_cache_miss_tokens": 169
         }
       }
     }
   ],
   "outcome": [
     "answer",
-    "The marker in the file reads: **copper-pine-83**\n\nIt appears as a comment (`# marker: copper-pine-83`) on the last line, following the `next_ticket` function that returns `min(tickets)`.",
+    "The marker in the line is: **copper-pine-83**",
     1
   ]
 }

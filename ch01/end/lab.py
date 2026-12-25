@@ -1,22 +1,25 @@
-"""Check this exercise from the chapter directory.
+"""Inspect the TaskFlow search bug.
 Book: Chapter 1, section 1.2
-Run: python lab.py test
+Run: python lab.py demo
 """
 import argparse
-from edualc.demo import ROOT, show_queue
-from desk.line import next_ticket
+from edualc.demo import ROOT, show_tasks
+from taskflow.search import search
 
 parser = argparse.ArgumentParser()
 parser.add_argument("command", choices=["check-start", "demo", "test"])
-command = parser.parse_args().command
-if command == "demo":
-    show_queue()
-elif command == "check-start":
-    for name in ("desk/line.py", "desk/tickets.txt", "edualc/demo.py"):
+parser.add_argument("query", nargs="?", default="login")
+args = parser.parse_args()
+if args.command == "demo":
+    show_tasks(args.query)
+elif args.command == "check-start":
+    for name in ("taskflow/search.py", "taskflow/tasks.json", "edualc/demo.py"):
         if not (ROOT / name).is_file():
             raise SystemExit(f"Missing: {name}")
-    print("Chapter 01 files present.")
+    print("Ready: TaskFlow search and sample tasks.")
 else:
-    assert next_ticket(["A1", "A2"]) == "A1"
-    assert next_ticket(["A2", "A10"]) == "A10"
-    print("Two observations confirmed, including the known wrong call.")
+    tasks = [{"id": "T9", "title": "Login", "status": "open"},
+             {"id": "T1", "title": "Login", "status": "done"}]
+    assert search(tasks, "login") == ["T9", "T1"]
+    assert search(tasks, "export") == []
+    print("PASS: reproduced the known bug. No repair attempted.")

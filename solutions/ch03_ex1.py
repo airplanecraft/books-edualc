@@ -12,7 +12,7 @@ os.chdir(chapter)
 sys.path.insert(0, str(chapter))
 from edualc import tools
 
-FILES = {"line": Path("desk/line.py"), "rules": Path("desk/rules.txt")}
+FILES = {"line": Path("taskflow/search.py"), "rules": Path("taskflow/rules.txt")}
 
 
 def read_registered(key):

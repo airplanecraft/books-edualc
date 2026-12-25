@@ -10,7 +10,8 @@ from .console import run
 # region: messages
 def build_messages(question):
     return [
-        {"role": "system", "content": "Explain ticket ordering in plain English."},
+        {"role": "system",
+         "content": "Explain TaskFlow search in one short sentence."},
         {"role": "user", "content": question},
     ]
 # endregion

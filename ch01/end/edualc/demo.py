@@ -1,25 +1,35 @@
-"""Show the desk and the local diagnostic.
-Book: Chapter 1, section 1.1
-Run: python lab.py test
+"""Display the inputs and the result before diagnosing search.
+Book: Chapter 1, section 1.3
+Run: python -m edualc demo
 """
+import json
 from pathlib import Path
-
-from desk.line import next_ticket
+from taskflow.search import search
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def show_queue():
-    tickets = (ROOT / "desk/tickets.txt").read_text(encoding="utf-8").splitlines()
-    if not tickets or any(not ticket.startswith("A") or not ticket[1:].isdigit() for ticket in tickets):
-        raise SystemExit("Enter one ticket such as A2 per line in desk/tickets.txt.")
-    print("Tickets:", ", ".join(tickets))
-    print("Called:", next_ticket(tickets))
+def show_tasks(query):
+    try:
+        tasks = json.loads((ROOT / "taskflow/tasks.json").read_text(encoding="utf-8"))
+        if not isinstance(tasks, list):
+            raise ValueError
+        for task in tasks:
+            if task["status"] not in ("open", "done"):
+                raise ValueError
+            print(task["id"], task["status"], task["title"])
+        print("Query:", query)
+        print("Matches:", *search(tasks, query))
+    except (ValueError, KeyError, TypeError, AttributeError):
+        raise SystemExit("Check IDs, titles, status and JSON syntax in taskflow/tasks.json.")
 
 
 def investigate():
-    print("Offline stand-in requests: read desk/line.py")
-    source = (ROOT / "desk/line.py").read_text(encoding="utf-8")
+    print("Offline stand-in requests: read taskflow/search.py")
+    source = (ROOT / "taskflow/search.py").read_text(encoding="utf-8")
     print("Local reader returns:")
     print(source.rstrip())
-    print("Offline stand-in: min compares the ticket strings. No file changed.")
+    if 'if query.lower() in task["title"].lower():' in source and 'task["status"]' not in source:
+        print("Script: title checked, status missing. No file changed.")
+    else:
+        print("Script: unfamiliar source. Check it manually.")

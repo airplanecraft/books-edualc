@@ -1,4 +1,4 @@
-# 1. Observe the ticket desk
+# 1. Observe the TaskFlow bug
 
 From the repository root, use Python 3.12. Change into **start** to write your own solution. Replace start with **end** for the completed example.
 
@@ -8,13 +8,13 @@ python lab.py check-start
 python lab.py demo
 ```
 
-After completing the listings, run these commands from the same folder:
+After inspecting the sample data, run these commands from the same folder:
 
 ```sh
 python lab.py test
 python -m edualc demo
 ```
 
-Try A11 and A3 in desk/tickets.txt. The wrong order is intentional. See [setup and practice](../README.md) for the offline and live paths.
+Change T2 to done in taskflow/tasks.json. The extra matches are intentional. See [setup and practice](../README.md) for the offline and live paths.
 
 

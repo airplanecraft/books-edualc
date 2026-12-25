@@ -5,7 +5,7 @@ Run: python lab.py test
 from pathlib import Path
 from edualc.tools import TOOLS
 
-FILES = {"line": Path("desk/line.py"), "rules": Path("desk/rules.txt")}
+FILES = {"line": Path("taskflow/search.py"), "rules": Path("taskflow/rules.txt")}
 TOOLS[0]["function"]["parameters"]["properties"]["key"]["enum"] = list(FILES)
 
 
